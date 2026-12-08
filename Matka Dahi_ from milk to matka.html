@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Matka Dahi: from milk to matka</title>
+<meta name="claude:search" content="A scroll-driven story site for Matka Dahi, clay-pot set curd. Scrolling plays ten short clips: a terracotta matka arrives, milk is poured, curd is added, the milk is stirred and set overnight, then the pot is lidded and given a brand sticker. Sky-blue paint and ink-sketch village style. Clips can be loaded from your own video files.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2430;--paper:#f6f1e6;--card:rgba(255,252,244,.92);--sky:#4fb3e8;--clay:#b8532c;--line:rgba(29,36,48,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f2ede2;--paper:#1b2230;--card:rgba(27,34,48,.92);--line:rgba(242,237,226,.3)}}
+:root[data-theme="dark"]{--ink:#f2ede2;--paper:#1b2230;--card:rgba(27,34,48,.92);--line:rgba(242,237,226,.3)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif}
+#run{height:950vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f6f1e6}
+#svg,#vw,#vw video{position:absolute;inset:0;width:100%;height:100%}
+#vw video{object-fit:cover;opacity:0}
+#bar{position:absolute;top:env(safe-area-inset-top,0px);left:0;height:4px;background:var(--sky);width:0;z-index:5}
+#cap{position:absolute;left:clamp(14px,4vw,48px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(14px,4vh,40px));max-width:min(440px,calc(100% - 90px));background:var(--card);color:var(--ink);padding:14px 18px;border-radius:14px;border:1px solid var(--line);z-index:4}
+#cap small{display:block;color:var(--clay);font-weight:600;margin-bottom:2px}
+#cap h2{font:700 clamp(24px,4.2vw,40px)/1.1 Fraunces,Georgia,serif;margin:0 0 4px}
+#cap p{margin:0}
+#cap.sw{animation:sw .45s ease}@keyframes sw{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+#dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+#dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);padding:0;cursor:pointer}
+#dots button.on{background:var(--sky);transform:scale(1.3)}
+#dots button:focus-visible,#load:focus-visible,.cta:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+#sky{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:48px;width:150px;height:84px;border-radius:12px;overflow:hidden;background:linear-gradient(#0b1230,#2a2f66);opacity:0;z-index:4;border:2px solid #fff}
+#dawn{position:absolute;inset:0;background:linear-gradient(#59b6ee,#f9b66a);opacity:0}
+#sky i{position:absolute;width:22px;height:22px;border-radius:50%}
+#moon{background:#e8ecff;box-shadow:inset -6px -2px 0 #b9c1ee}#sun{background:#ffd36a;opacity:0}
+#hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;background:var(--card);padding:6px 14px;border-radius:99px;font-size:14px;border:1px solid var(--line)}
+#load{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:6;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:600 13px Figtree,sans-serif;padding:7px 10px;cursor:pointer}
+#hint{display:none}
+#end{min-height:100vh;display:grid;place-items:center;text-align:center;padding:48px 20px;background:var(--sky);color:#0c2433}
+#end h2{font:700 clamp(36px,8vw,84px)/1 Fraunces,Georgia,serif;margin:0 0 14px}
+#end p{max-width:46ch;margin:0 auto 24px}
+.cta{display:inline-block;background:#0c2433;color:#fff;border:0;border-radius:99px;padding:14px 28px;font:600 17px Figtree,sans-serif;cursor:pointer}
+#play{position:absolute;right:48px;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(14px,4vh,40px));z-index:6;background:var(--ink);color:var(--paper);border:0;border-radius:99px;font:600 15px Figtree,sans-serif;padding:11px 22px;cursor:pointer}
+#play:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (max-width:600px){#sky{right:40px;width:110px;height:64px}}
+@media (prefers-reduced-motion:reduce){#cap.sw{animation:none}}
+</style></head><body>
+<main id="run"><div id="stage">
+<svg id="svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated story of milk becoming set curd in a clay matka">
+<defs>
+<linearGradient id="clay" x1="0" x2="1"><stop offset="0" stop-color="#d9733f"/><stop offset=".55" stop-color="#c05a2c"/><stop offset="1" stop-color="#8f3f1d"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3f2"/><stop offset="1" stop-color="#3a9fd8"/></linearGradient>
+<g id="lf" fill="none"><path d="M0 0q34-70 92-58q-14 56-92 58zM6 -4q40-30 70-46M20 0v-46M30 0l8-40M42 0l22-36"/></g>
+<linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbfee"/><stop offset=".55" stop-color="#d6eee6"/><stop offset="1" stop-color="#f3e6b4"/></linearGradient>
+<radialGradient id="sunG"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade" cx=".35" cy=".38" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .05 0 0 0 1.2 -.4" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g id="nat">
+<rect width="1000" height="600" fill="url(#sk2)"/>
+<circle cx="800" cy="120" r="170" fill="url(#sunG)"/>
+<path d="M0 350Q160 280 330 330T640 320T1000 310V600H0Z" fill="#93bb7e"/>
+<path d="M0 405Q200 350 430 395T1000 375V600H0Z" fill="#6f9d56"/>
+<g fill="#3f6b36"><ellipse cx="150" cy="318" rx="100" ry="58"/><ellipse cx="90" cy="340" rx="70" ry="40"/><ellipse cx="215" cy="340" rx="70" ry="38"/></g><path d="M140 360V420M165 360l20 60M120 365l-26 55" stroke="#4a3622" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g fill="#4d7d3f"><ellipse cx="860" cy="340" rx="70" ry="46"/><ellipse cx="900" cy="352" rx="50" ry="32"/></g><path d="M865 380V430" stroke="#4a3622" stroke-width="9"/>
+<rect y="488" width="1000" height="112" fill="#a58558"/><rect y="488" width="1000" height="112" fill="#000" filter="url(#grain)" opacity=".35"/>
+<path d="M0 488q20-24 14 0M60 488q20-28 12 0M180 488q18-22 12 0M300 488q22-26 14 0M470 488q20-24 12 0M620 488q22-28 14 0M760 488q20-22 12 0M930 488q22-26 14 0" stroke="#4d7d3f" stroke-width="4" fill="none"/>
+</g>
+<g id="gr" opacity="0"><rect width="1000" height="600" fill="#6f9d56"/><rect width="1000" height="600" fill="#000" filter="url(#grain)" opacity=".5"/></g>
+<g id="sk" stroke="#222" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 540H970"/>
+<path d="M90 540V482L150 436L210 482V540M82 486L150 428L218 486M120 540v-30h30v30"/>
+<rect x="240" y="506" width="24" height="34" rx="5"/><rect x="272" y="506" width="24" height="34" rx="5"/>
+<path d="M300 540v-34l50-4l14-18q12 0 8 14l-8 8v34M310 540v14M356 540v14M300 506q-8-14 6-22"/>
+<path d="M640 540q0-72 56-72q56 0 56 72zM660 520q36-14 70 0M650 500q46-18 90 0"/>
+<circle cx="826" cy="436" r="58"/><path d="M826 494v46M826 510l-16-14M826 520l18-16"/>
+<rect x="906" y="500" width="62" height="40"/><path d="M900 500h74M912 500v-36M962 500v-36M908 464h60M937 464v14"/>
+</g>
+<g id="sc" stroke="#222" stroke-width="2" stroke-linecap="round" opacity="0">
+<use href="#lf" transform="translate(20 590)"/><use href="#lf" transform="translate(980 590) scale(-1 1)"/>
+<use href="#lf" transform="translate(20 10) scale(1 -1)"/><use href="#lf" transform="translate(980 10) scale(-1 -1)"/>
+</g>
+<g id="bg" opacity="0"><rect id="br" width="1000" height="0" fill="url(#bl)"/><g id="dr" fill="#3a9fd8"></g></g>
+<g id="fr">
+<ellipse cx="500" cy="478" rx="135" ry="16" fill="#7a5a3a" opacity=".45"/>
+<g id="mat">
+<path d="M390 250C376 330 398 450 500 472C602 450 624 330 610 250Z" fill="url(#clay)"/><path d="M390 250C376 330 398 450 500 472C602 450 624 330 610 250Z" fill="#000" filter="url(#grain)" opacity=".6"/><path d="M390 250C376 330 398 450 500 472C602 450 624 330 610 250Z" fill="url(#shade)"/><ellipse cx="446" cy="335" rx="9" ry="70" fill="#fff" opacity=".4" filter="url(#blur)"/>
+<path d="M392 330Q500 352 608 330M396 400Q500 420 604 400" stroke="#f3d9a8" stroke-width="4" fill="none" opacity=".6"/>
+<ellipse cx="450" cy="340" rx="12" ry="60" fill="#fff" opacity=".12"/>
+<ellipse cx="500" cy="250" rx="112" ry="26" fill="#8f3f1d"/><ellipse cx="500" cy="252" rx="98" ry="20" fill="#3a1c0e"/>
+<ellipse id="mk" cx="500" cy="254" rx="98" ry="20" fill="#fff" opacity="0"/>
+<g id="fl" opacity="0"><path d="M386 254Q500 168 614 254Q500 288 386 254Z" fill="url(#clay)"/><circle cx="500" cy="198" r="11" fill="#8f3f1d"/></g>
+<g id="st" opacity="0"><circle r="46" fill="#fffaf0" stroke="#3a9fd8" stroke-width="5"/><text y="-4" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="17" fill="#1d2430">Matka</text><text y="16" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="17" fill="#b8532c">Dahi</text></g>
+</g>
+<g id="hs" opacity="0"><use href="#hd" transform="rotate(35)"/></g>
+<g id="mg" opacity="0"><g id="mgi"><path d="M515 125 L508 250" id="strm" stroke="#fff" stroke-width="0" stroke-linecap="round" fill="none" transform="translate(-0 0)"/></g>
+<g id="mug"><rect x="-45" y="-42" width="90" height="84" rx="8" fill="#e9f5fb" fill-opacity=".8" stroke="#8aa" stroke-width="3"/><rect x="-41" y="-8" width="82" height="46" fill="#fff"/><path d="M45 -20q36 0 36 26t-36 26" fill="none" stroke="#8aa" stroke-width="7"/><use href="#hd" transform="translate(72 8) rotate(-20)"/></g></g>
+</g>
+<g id="tp" opacity="0">
+<ellipse cx="506" cy="312" rx="150" ry="140" fill="#000" opacity=".15"/>
+<circle cx="500" cy="300" r="135" fill="#8f3f1d"/><circle cx="500" cy="300" r="118" fill="#c05a2c"/><circle cx="500" cy="300" r="135" fill="#000" filter="url(#grain)" opacity=".55"/><circle cx="500" cy="300" r="135" fill="url(#shade)"/>
+<circle cx="500" cy="300" r="104" fill="#fff"/><circle id="tc" cx="500" cy="300" r="104" fill="#fbf3d9" opacity="0"/>
+<ellipse id="th" cx="462" cy="262" rx="52" ry="24" fill="#fff" opacity="0" transform="rotate(-30 462 262)"/>
+<g id="sw" opacity="0"><path d="M440 300a60 60 0 0 1 120 0M460 300a40 40 0 0 0 80 0M420 300a80 80 0 0 0 160 0" fill="none" stroke="#dcd5bd" stroke-width="3" stroke-linecap="round" transform-origin="500 300"/></g>
+<text id="clk" x="500" y="312" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="34" fill="#2b2b3a" opacity="0"></text>
+<g id="sp" opacity="0"><path d="M0 0L190 190" stroke="#b9bec6" stroke-width="9" stroke-linecap="round"/><use href="#hd" transform="translate(190 190) rotate(45)"/><ellipse rx="24" ry="15" fill="#cfd4da" transform="rotate(-45)"/><ellipse id="cb" rx="19" ry="11" cy="-2" fill="#fffdf4" transform="rotate(-45)"/></g>
+<g id="tl" opacity="0"><circle cx="500" cy="300" r="140" fill="#a94b24"/><circle cx="500" cy="300" r="112" fill="none" stroke="#e0a070" stroke-width="3" opacity=".6"/><circle cx="500" cy="300" r="18" fill="#8f3f1d"/><circle cx="500" cy="300" r="140" fill="#000" filter="url(#grain)" opacity=".5"/><circle cx="500" cy="300" r="140" fill="url(#shade)"/><use href="#hd" transform="translate(505 296) rotate(-40)"/></g>
+</g>
+<rect id="nt" width="1000" height="600" fill="#0b1230" opacity="0" pointer-events="none"/>
+</svg>
+<div id="vw"></div>
+<div id="bar"></div>
+<button id="load" type="button">Load my 10 clips</button>
+<input id="files" type="file" accept="video/*" multiple hidden>
+<button id="play" type="button">Pause</button>
+<div id="sky"><div id="dawn"></div><i id="moon"></i><i id="sun"></i></div>
+<div id="cap" aria-live="polite"><small id="sec"></small><h2 id="ttl"></h2><p id="ln"></p></div>
+<div id="dots"></div>
+</div></main>
+<section id="end"><div><h2>Set in clay.<br>Sealed with care.</h2><p>Thick, creamy dahi, set overnight in a handmade matka. From our village to your table.</p><button class="cta" id="again" type="button">Watch again</button></div></section>
+<script>
+// Optional: host your clips and list them here (clip1 to clip10), or use the Load button.
+const CLIPS=[];
+const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const SEC=['Hero','Setting the curd','Stirred, then left overnight','Packed and ready'],SI=[0,0,1,1,2,2,2,3,3,3],START=[0,2,4,7];
+const CAP=[['The matka arrives','A handmade terracotta pot rolls in from the village.'],['Fresh milk','Thick, creamy milk, poured to the rim.'],['A closer look','The camera rises to look straight into the pot.'],['One spoon of curd','The starter goes in and the magic begins.'],['A calm blue backdrop','The village fades and the pot takes centre stage.'],['Stirred gently','Slow circles, then rest.'],['Left overnight','Moon to sunrise while the milk thickens and sets.'],['Lid on','Sealed in clay, the way it has always been done.'],['Swing to the front','Ready for the shelf.'],['Matka Dahi','Set in clay. Sealed with care.']];
+(function(){const N='http://www.w3.org/2000/svg',d=document.querySelector('#svg defs'),g=document.createElementNS(N,'g');g.id='hd';
+const L=[[-6,0,90,6,40],[100,6,260,6,38],[-30,-14,-62,-20,15],[-32,-2,-66,-4,15],[-30,10,-62,12,14],[-26,22,-54,28,13],[-10,-26,-46,-34,16]];
+[['#a8683f',5],['#d9a07a',0]].forEach(([col,ex])=>L.forEach(([a,b,c,e,w])=>{const l=document.createElementNS(N,'line');l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',c);l.setAttribute('y2',e);l.setAttribute('stroke',col);l.setAttribute('stroke-width',w+ex);l.setAttribute('stroke-linecap','round');g.appendChild(l)}));
+g.insertAdjacentHTML('beforeend','<ellipse rx="32" ry="28" fill="#d9a07a"/><rect x="130" y="-26" width="150" height="64" rx="7" fill="#f4efe4" stroke="#b9b3a3" stroke-width="2"/>');d.appendChild(g)})();
+const dr=$('dr');for(let k=0;k<9;k++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',50+k*112);c.setAttribute('r',24);dr.appendChild(c)}
+const dots=$('dots');SEC.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s);b.onclick=()=>scrollTo({top:START[i]*.85*innerHeight+2,behavior:'smooth'});dots.appendChild(b)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[],vw=$('vw');
+function addVid(n,src){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=src;v.addEventListener('loadeddata',()=>{v.dataset.ok=1});vw.appendChild(v);vids[n]=v}
+CLIPS.forEach((u,i)=>u&&addVid(i,u));
+$('load').onclick=()=>$('files').click();
+$('files').onchange=e=>{[...e.target.files].forEach(f=>{const m=f.name.match(/(\d+)/);if(m){const n=+m[1]-1;if(n>=0&&n<10){vids[n]&&vids[n].remove();addVid(n,URL.createObjectURL(f))}}})};
+$('again').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const S=(id,k,v)=>$(id).setAttribute(k,v);
+let cur=0,last=-1,tgt=0;
+function draw(t){
+ const c=Math.min(9,Math.floor(t)),p=c==9?cl(t-9):t-c,e=E(p);
+ // video layer
+ let hasV=false;vids.forEach((v,n)=>{if(!v)return;const on=n==c&&v.dataset.ok;if(on){hasV=true;if(v.duration){const w=p*v.duration;if(Math.abs(v.currentTime-w)>.03)v.currentTime=w}}v.style.opacity=on?1:0});
+ $('svg').style.opacity=hasV?0:1;
+ // blue paint
+ let h=c<4?80:c==4?80+520*e:c<8?600:c==8?600*(1-e):0;
+ $('bg').setAttribute('opacity',h>0?1:0);S('br','height',h);S('dr','transform','translate(0 '+h+')');$('dr').setAttribute('opacity',h<590&&h>0?1:0);
+ S('sk','opacity',.3*(c<2?1:c==2?1-e:0));
+ S('sc','opacity',.4*(c==2?e:c==3?1:c==4?1-e:c<8?0:c==8?e:1));
+ // front pot
+ const F=c<2?1:c==2?1-e:c<8?0:c==8?e:1,T=c<2?0:c==2?e:c<8?1:c==8?1-e:0;
+ const fs=c==2?1-.15*e:c==8?.85+.15*e:1,ts=c==2?1.15-.15*e:c==8?1-.15*e:1;
+ S('fr','opacity',F);S('fr','transform','translate(500 300) scale('+fs+') translate(-500 -300)');
+ S('tp','opacity',T);S('tp','transform','translate(500 300) scale('+ts+') translate(-500 -300)');
+ const x=c==0?-460*(1-(1-Math.pow(1-p,3))):0;
+ S('mat','transform','translate('+x+' 0) rotate('+(x*.25)+' 500 365)');
+ S('mk','opacity',c<1?0:c==1?E(cl((p-.35)/.6)):c<8?1:0);
+ S('fl','opacity',c>=8?1:0);
+ // mug and stream
+ const my=c==1?-260*(1-E(cl(p/.3))):0,tilt=c==1?-38*E(cl((p-.15)/.2)):0;
+ S('mg','opacity',c==1?1:c==2?1-p:0);
+ S('mug','transform','translate(570 '+(120+my)+') rotate('+tilt+')');
+ const sa=c==1?cl((p-.3)/.1)*(1-cl((p-.92)/.08)):0;
+ S('strm','stroke-width',10*sa);
+ // curd and spoon
+ S('tc','opacity',c<6?0:c==6?e:1);S('th','opacity',c<6?0:c==6?e:1);
+ let sx=520,sy=320,so=0,cb=1;
+ if(c==3){sx=lerp(780,520,e);sy=lerp(740,320,e);so=1;cb=1-E(cl((p-.6)/.4))}
+ else if(c==4){so=1;cb=0}
+ else if(c==5){const a=p*4*Math.PI,en=Math.sin(Math.PI*p);sx=520+en*(40*Math.cos(a)-40);sy=320+en*40*Math.sin(a);so=1;cb=0}
+ else if(c==6){so=1-cl(p/.15);cb=0}
+ S('sp','opacity',so);S('sp','transform','translate('+sx+' '+sy+')');S('cb','opacity',cb);
+ S('sw','opacity',c==5?.8*cl(p*2):c==6?.8*(1-cl(p*2)):0);
+ $('sw').firstElementChild.setAttribute('transform','rotate('+(c==5?p*720:0)+' 500 300)');
+ // lid and sticker
+ S('tl','opacity',c==7?cl(p*5):c==8?1:0);S('tl','transform','translate(0 '+(c==7?-320*(1-e):0)+')');
+ const sf=c==9?e:0;S('st','opacity',c==9?cl(p*3):0);S('st','transform','translate(500 385) scale('+Math.max(.001,sf*(.4+.6*sf))+' '+(.4+.6*sf)+')');
+ S('gr','opacity',c<2?0:c==2?e:c<=4?1:0);
+ const hx=c==9?(p<.45?260*(1-E(p/.45)):p>.75?260*E((p-.75)/.25):0):0;S('hs','opacity',c==9?1:0);S('hs','transform','translate('+(540+hx)+' '+(410+hx*.6)+')');
+ // overnight: tint, clock, sky
+ const night=c==6?Math.sin(Math.PI*p):0,hud=c==6?cl(Math.min(p*8,(1-p)*8)):0;
+ S('nt','opacity',.5*night);S('clk','opacity',hud);
+ const mins=21*60+540*p,hh=Math.floor(mins/60)%24,mm=Math.floor(mins%60/5)*5;
+ $('clk').textContent=((hh+11)%12+1)+':'+String(mm).padStart(2,'0')+(hh>=12?' PM':' AM');
+ $('sky').style.opacity=hud;$('dawn').style.opacity=p;
+ $('moon').style.opacity=1-cl((p-.4)/.2);$('sun').style.opacity=cl((p-.4)/.2);
+ const ox=12+p*112,oy=48-Math.sin(Math.PI*p)*34;[$('moon'),$('sun')].forEach(o=>{o.style.left=ox+'px';o.style.top=oy+'px'});
+ // captions
+ $('bar').style.width=(t/10*100)+'%';
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i==SI[c]));
+ if(c!=last){last=c;$('sec').textContent=SEC[SI[c]];$('ttl').textContent=CAP[c][0];$('ln').textContent=CAP[c][1];const k=$('cap');k.classList.remove('sw');void k.offsetWidth;k.classList.add('sw')}
+}
+// Autoplay: the story plays by itself (about 3 seconds per clip). Scrolling or pressing Pause takes over.
+let auto=!reduce,pt=0,ap=0;const pb=$('play');
+function setAuto(v){auto=v;pb.textContent=v?'Pause':'Play'}
+pb.onclick=()=>{if(!auto&&tgt>=9.98){ap=0;scrollTo(0,0)}setAuto(!auto)};
+['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,()=>{if(auto)setAuto(false)},{passive:true}));
+setAuto(auto);
+const NS='http://www.w3.org/2000/svg',mg=document.createElementNS(NS,'g');$('svg').appendChild(mg);
+for(let k=0;k<16;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',2+k%3);c.setAttribute('fill','#fff');c.setAttribute('opacity','.7');mg.appendChild(c)}
+function ambient(now){const s=now/1000;[...mg.children].forEach((c,k)=>{c.setAttribute('cx',(k*67+s*(10+k%5*4))%1000);c.setAttribute('cy',300+Math.sin(s*.6+k*1.7)*230)});
+ S('mk','rx',98+Math.sin(s*3)*1.6);S('mk','ry',20+Math.sin(s*2.3)*.8);
+ [...dr.children].forEach((c,i)=>c.setAttribute('r',24+3*Math.sin(s*2+i)));
+ S('th','rx',52+Math.sin(s*1.4)*5)}
+function loop(now){now=now||0;const dt=Math.min(.05,(now-pt)/1000);pt=now;const step=.85*innerHeight,max=9.999*step;
+ if(auto){if(ap<scrollY-2||ap===0)ap=scrollY;ap=Math.min(max,ap+dt*step/3);scrollTo(0,ap);if(ap>=max)setAuto(false)}else ap=scrollY;
+ tgt=cl(scrollY/step,0,10);cur=reduce?tgt:cur+(tgt-cur)*.14;if(Math.abs(tgt-cur)<.0005)cur=tgt;draw(cur);ambient(now);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
